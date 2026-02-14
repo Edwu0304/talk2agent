@@ -109,4 +109,4 @@ Planned improvements (in order):
 
 ## License
 
-Add a license before publishing to GitHub (e.g. MIT/Apache-2.0).
+GPL-3.0-only. See `LICENSE`.
