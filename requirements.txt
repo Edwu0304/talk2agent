@@ -1,0 +1,9 @@
+# Runtime dependencies.
+#
+# Notes:
+# - GPU acceleration (CUDA) is optional and depends on your PyTorch install.
+# - faster-whisper pulls in CTranslate2 and other transcribe deps.
+numpy
+sounddevice
+faster-whisper
+ctranslate2==4.7.1

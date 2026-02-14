@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments (do not commit)
+.venv/
+
+# Pytest
+.pytest_cache/
+.cache/
+
+# Local logs
+speech_to_codex.log
+speech_to_codex.log.*

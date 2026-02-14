@@ -1,0 +1,20 @@
+﻿0: Microsoft 音效對應表 - Input
+1: Microphone Array (適用於數位麥克風的 Int
+4: 主要音效擷取驅動程式
+5: Microphone Array (適用於數位麥克風的 Intel® 智慧型音效技術)
+9: Microphone Array (適用於數位麥克風的 Intel® 智慧型音效技術)
+10: 立體聲混音 (Realtek HD Audio Stereo input)
+11: 麥克風 (Realtek HD Audio Mic input)
+14: 電腦喇叭 (Realtek HD Audio 2nd output with SST)
+17: 電腦喇叭 (Realtek HD Audio output with SST)
+19: 耳機 (@System32\drivers\bthhfenum.sys,#2;%1 Hands-Free%0
+
+;(Redmi Buds 6))
+20: 麥克風排列 1 ()
+21: 麥克風排列 2 ()
+22: 麥克風排列 3 ()
+23: 麥克風排列 4 ()
+25: Input (@System32\drivers\bthhfenum.sys,#4;%1 Hands-Free HF Audio%0
+
+;(realme narzo 30A))
+26: Input ()
