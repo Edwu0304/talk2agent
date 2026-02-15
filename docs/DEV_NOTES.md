@@ -7,13 +7,13 @@ This file contains implementation notes and debugging tips for contributors.
 - Python package: `speech_ptt/`
   - `-m speech_ptt`: manual dictation and CLI utilities
   - `-m speech_ptt --daemon`: background daemon mode used by AutoHotkey
-- AutoHotkey v2 script: `speech_to_codex.ahk`
+- AutoHotkey v2 script: `speech_to_chat.ahk`
   - Provides global hotkeys and a tiny UI
   - Writes commands to a temp IPC directory and pastes results back into the active terminal
 
 ## IPC Directory
 
-Default: `%TEMP%\\speech_to_codex_daemon`
+Default: `%TEMP%\\speech_to_chat_daemon`
 
 Files:
 - `cmd.json`: last command written by AHK (`start`/`stop`/`quit`)
@@ -41,4 +41,3 @@ When UI shows garbled mic names:
 
 - Recording assumes 16kHz for now. Some devices only support 44.1k/48k and will fail.
 - IPC currently uses a single `cmd.json` that gets overwritten; a queue would be more robust.
-

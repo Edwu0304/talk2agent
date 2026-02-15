@@ -1,8 +1,8 @@
-# SpeechToChat Hotkey To Codex CLI Implementation Plan
+# SpeechToChat Hotkey To Terminal Input Implementation Plan
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Press a global hotkey to start recording, press again to stop, transcribe offline with `faster-whisper`, then paste + send the transcript into the same CMD window running Codex CLI.
+**Goal:** Press a global hotkey to start recording, press again to stop, transcribe offline with `faster-whisper`, then paste + send the transcript into the same terminal window you were typing in.
 
 **Architecture:** Add a non-interactive stdin-driven PTT mode to the existing Python tool so AutoHotkey can control it. Implement an AHK toggle script that (1) captures the active CMD window handle on start, (2) starts the Python process hidden and signals start/stop via stdin, (3) reads transcript from stdout, (4) activates the captured window, then sends `Ctrl+V` + `Enter`. Add safety: if the captured window is gone, only copy to clipboard.
 
@@ -182,7 +182,7 @@ git commit -m "feat: implement stdin-driven start/stop transcription flow"
 ### Task 4: AutoHotkey v2 Toggle Script (Capture CMD HWND, Paste, Send)
 
 **Files:**
-- Create: `SpeechToChat/speech_to_codex.ahk`
+- Create: `SpeechToChat/speech_to_chat.ahk`
 - Modify: `SpeechToChat/README.md`
 
 **Step 1: Create AHK script**
@@ -198,13 +198,13 @@ Prefer using `Run` with pipes via `ComObject("WScript.Shell").Exec()` (gives acc
 
 Update `SpeechToChat/README.md`:
 - install AutoHotkey v2
-- run `speech_to_codex.ahk`
-- click into CMD window where Codex is running
+- run `speech_to_chat.ahk`
+- click into the terminal window where you want the text pasted
 - press hotkey twice (start/stop)
 
 **Step 3: Manual smoke test**
 
-1. Start Codex CLI in a CMD window.
+1. Open a terminal window (CMD or Windows Terminal).
 2. Click cursor into input.
 3. Press `F9` to start; speak; press `F9` to stop.
 4. Verify text appears and sends.
@@ -212,6 +212,6 @@ Update `SpeechToChat/README.md`:
 **Step 4: Commit**
 
 ```bash
-git add SpeechToChat/speech_to_codex.ahk SpeechToChat/README.md
-git commit -m "feat: ahk hotkey to transcribe and send into codex cmd"
+git add SpeechToChat/speech_to_chat.ahk SpeechToChat/README.md
+git commit -m "feat: ahk hotkey to transcribe and paste into terminal"
 ```

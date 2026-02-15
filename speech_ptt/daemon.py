@@ -24,7 +24,7 @@ def _now_iso() -> str:
 
 def default_ipc_dir() -> Path:
     tmp = os.environ.get("TEMP") or os.environ.get("TMP") or "."
-    return Path(tmp) / "speech_to_codex_daemon"
+    return Path(tmp) / "speech_to_chat_daemon"
 
 
 def _atomic_write_text(path: Path, text: str) -> None:
@@ -232,7 +232,7 @@ class PttDaemon:
             # Unique name per IPC dir (stable, ASCII-only).
             tag = str(self.ipc.dir.resolve()).lower().encode("utf-8", errors="ignore")
             digest = hashlib.sha1(tag).hexdigest()  # noqa: S324 (not for security)
-            name = f"Local\\SpeechToCodexDaemon_{digest}"
+            name = f"Local\\SpeechToChatDaemon_{digest}"
 
             h = CreateMutexW(None, False, name)
             if not h:

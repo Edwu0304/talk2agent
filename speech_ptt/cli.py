@@ -9,7 +9,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--ipc-dir",
         default=None,
-        help="Daemon IPC directory (default: %%TEMP%%\\speech_to_codex_daemon)",
+        help="Daemon IPC directory (default: %%TEMP%%\\speech_to_chat_daemon)",
     )
     p.add_argument(
         "--mic-name-pattern",

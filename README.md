@@ -58,7 +58,7 @@ This mode runs:
 
 ### Configure
 
-Open `speech_to_codex.ahk` and set:
+Open `speech_to_chat.ahk` and set:
 - `MicNamePattern` to match your laptop mic name (use `.\run.ps1 --list-devices` to find it)
 - `Device` to `cpu` or `cuda`
 - `Model` to `medium` (default)
@@ -66,7 +66,7 @@ Open `speech_to_codex.ahk` and set:
 ### Use
 
 1. Install AutoHotkey v2.
-2. Run `speech_to_codex.ahk` (double-click).
+2. Run `speech_to_chat.ahk` (double-click).
 3. Click into the terminal where you want the text to be pasted.
 4. Press `F9` to start the daemon and open the mini window.
 5. Press `F10` to start recording, press `F10` again to stop and paste/send.
@@ -81,7 +81,7 @@ Notes:
 ## Troubleshooting
 
 Daemon IPC directory:
-- `%TEMP%\speech_to_codex_daemon`
+- `%TEMP%\speech_to_chat_daemon`
 
 Useful files:
 - `state.json`: daemon state + resolved mic
@@ -90,7 +90,7 @@ Useful files:
 - `last.wav`: last recorded audio (listen to confirm the mic actually captured sound)
 
 AHK log:
-- `speech_to_codex.log` (ignored by git)
+- `speech_to_chat.log` (ignored by git)
 
 Encoding note:
 - `result.txt` is UTF-8. Some terminals may display it as mojibake; verify with Python if needed.

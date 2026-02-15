@@ -120,10 +120,9 @@ Expected: PASS.
 
 **Step 1: Validate recording starts immediately**
 
-1. Start `speech_to_codex.ahk`
+1. Start `speech_to_chat.ahk`
 2. Focus the terminal
 3. Press `F9` to start recording and speak immediately
 4. Press `F9` again to stop and wait for transcript to paste/send
 
 Expected: WAV duration should reflect the time you spoke, not ~0.04s, and transcript should not be systematically empty due to pre-record load.
-
