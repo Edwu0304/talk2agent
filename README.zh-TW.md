@@ -15,11 +15,6 @@ Windows 上的離線按鍵錄音語音轉文字（Whisper via `faster-whisper`/C
 -（選用）NVIDIA GPU（搭配 `--device cuda`）
 -（選用）AutoHotkey v2（熱鍵/小視窗）
 
-## 為什麼要用 `.venv`（一個專案一個 venv）
-
-這個專案依賴包含原生元件與 ML 套件（`sounddevice`, `faster-whisper`, `ctranslate2`，以及選用的 CUDA runtime wheels）。
-把 venv 放在專案內可以避免不同專案彼此衝突，也能保持系統 Python 環境乾淨。
-
 ## 安裝
 
 ```powershell
@@ -130,4 +125,3 @@ python -m venv .venv
 ## 授權
 
 GPL-3.0-only，詳見 `LICENSE`。
-

@@ -15,11 +15,6 @@ This repo supports:
 - (Optional) NVIDIA GPU for `--device cuda`
 - (Optional) AutoHotkey v2 for hotkeys/mini UI
 
-## Why `.venv` (One Project = One venv)
-
-This project depends on native + ML packages (`sounddevice`, `faster-whisper`, `ctranslate2`, optional CUDA runtime wheels).
-Keeping a project-local virtualenv avoids dependency conflicts across projects and keeps your system Python clean.
-
 ## Setup
 
 ```powershell
