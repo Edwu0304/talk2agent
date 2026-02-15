@@ -113,6 +113,18 @@ Planned improvements (in order):
 - Better error visibility + automatic CPU fallback messaging in the mini UI
 - More robust paste strategies for different terminals (Windows Terminal, conhost, etc.)
 
+## Development
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -U pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+When filing GitHub issues, do not include secrets (API keys, tokens, passwords).
+
 ## License
 
 GPL-3.0-only. See `LICENSE`.
