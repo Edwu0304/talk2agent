@@ -10,7 +10,5 @@ __pycache__/
 .cache/
 
 # Local logs
-speech_to_codex.log
-speech_to_codex.log.*
-speech_to_chat.log
-speech_to_chat.log.*
+talk2agent.log
+talk2agent.log.*
