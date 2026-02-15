@@ -1,4 +1,4 @@
-# SpeechToChat
+# talk2agent
 
 English | [繁體中文](README.zh-TW.md)
 
@@ -19,7 +19,7 @@ This repo supports:
 
 ```powershell
 # from the repo root
-cd path\to\SpeechToChat
+cd path\to\talk2agent
 
 # create venv
 python -m venv .venv
@@ -35,7 +35,7 @@ python -m venv .venv
 ## Manual Dictation (No Hotkey)
 
 ```powershell
-cd path\to\SpeechToChat
+cd path\to\talk2agent
 
 # list microphones
 .\run.ps1 --list-devices
@@ -120,4 +120,4 @@ When filing GitHub issues, do not include secrets (API keys, tokens, passwords).
 
 ## License
 
-GPL-3.0-only. See `LICENSE`.
+MIT. See `LICENSE`.

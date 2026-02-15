@@ -1,23 +1,23 @@
 ---
-name: speech-to-chat
-description: Use when setting up, operating, or debugging the SpeechToChat Windows offline push-to-talk dictation tool (AutoHotkey v2 hotkeys/UI + Python daemon + faster-whisper), including mic selection, venv setup, and CUDA runtime DLL issues.
+name: talk2agent
+description: Use when setting up, operating, or debugging the talk2agent Windows offline push-to-talk dictation tool (AutoHotkey v2 hotkeys/UI + Python daemon + faster-whisper), including mic selection, venv setup, and CUDA runtime DLL issues.
 ---
 
-# SpeechToChat (Offline Push-to-Talk Dictation)
+# talk2agent (Offline Push-to-Talk Dictation)
 
 ## Quick Start (Windows)
-1. Ensure Python venv exists at `D:\repo\Others\SpeechToChat\.venv`.
-1. Run the AutoHotkey v2 script `D:\repo\Others\SpeechToChat\speech_to_chat.ahk`.
+1. Ensure Python venv exists at `D:\repo\Others\talk2agent\.venv`.
+1. Run the AutoHotkey v2 script `D:\repo\Others\talk2agent\speech_to_chat.ahk`.
 1. Press `F9` to start/stop the daemon and open/close the mini window.
 1. Press `F10` (or `Ctrl+Alt+Space`) to start recording; press again to stop and paste the transcript into the last active terminal.
 
 ## Verify Mic + Device Selection
 - List input devices:
 ```powershell
-cd D:\repo\Others\SpeechToChat
+cd D:\repo\Others\talk2agent
 .\run.ps1 --list-devices
 ```
-- The AHK script selects the mic by name pattern (device indices can change). Update `MicNamePattern` in `D:\repo\Others\SpeechToChat\speech_to_chat.ahk` to match your laptop's built-in mic name.
+- The AHK script selects the mic by name pattern (device indices can change). Update `MicNamePattern` in `D:\repo\Others\talk2agent\speech_to_chat.ahk` to match your laptop's built-in mic name.
 
 ## Useful Paths (Debugging)
 - IPC dir: `%TEMP%\speech_to_chat_daemon`
@@ -25,7 +25,7 @@ cd D:\repo\Others\SpeechToChat
 - Transcript: `%TEMP%\speech_to_chat_daemon\result.txt`
 - Errors: `%TEMP%\speech_to_chat_daemon\error.txt`
 - Last WAV: `%TEMP%\speech_to_chat_daemon\last.wav`
-- AHK log: `D:\repo\Others\SpeechToChat\speech_to_chat.log`
+- AHK log: `D:\repo\Others\talk2agent\speech_to_chat.log`
 
 ## Common Failures
 - Hotkeys do nothing:
@@ -40,6 +40,6 @@ cd D:\repo\Others\SpeechToChat
 ## Run Without AutoHotkey (CLI)
 Record once and print transcript:
 ```powershell
-cd D:\repo\Others\SpeechToChat
+cd D:\repo\Others\talk2agent
 .\run.ps1 --device auto --model medium
 ```

@@ -1,4 +1,4 @@
-# SpeechToChat Hotkey To Terminal Input Implementation Plan
+# talk2agent Hotkey To Terminal Input Implementation Plan
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
@@ -13,10 +13,10 @@
 ### Task 1: Add Stdin-Driven PTT Mode (Machine Output)
 
 **Files:**
-- Modify: `SpeechToChat/speech_ptt/cli.py`
-- Modify: `SpeechToChat/speech_ptt/main.py`
-- Create: `SpeechToChat/speech_ptt/ptt_stdin.py`
-- Test: `SpeechToChat/speech_ptt/tests/test_cli_defaults.py`
+- Modify: `talk2agent/speech_ptt/cli.py`
+- Modify: `talk2agent/speech_ptt/main.py`
+- Create: `talk2agent/speech_ptt/ptt_stdin.py`
+- Test: `talk2agent/speech_ptt/tests/test_cli_defaults.py`
 
 **Step 1: Write failing test**
 
@@ -38,11 +38,11 @@ Expected: FAIL because args/flags missing.
 
 **Step 3: Write minimal implementation**
 
-In `SpeechToChat/speech_ptt/cli.py` add:
+In `talk2agent/speech_ptt/cli.py` add:
 - `--ptt-stdin` (bool): enable stdin-controlled start/stop
 - `--quiet` (bool): suppress prompts; stdout only transcript
 
-Create `SpeechToChat/speech_ptt/ptt_stdin.py`:
+Create `talk2agent/speech_ptt/ptt_stdin.py`:
 
 ```python
 from __future__ import annotations
@@ -59,7 +59,7 @@ def run_ptt_stdin(*, recorder: SoundDeviceRecorder, transcriber: FasterWhisperTr
     ...
 ```
 
-Then wire `SpeechToChat/speech_ptt/main.py`:
+Then wire `talk2agent/speech_ptt/main.py`:
 - If `--ptt-stdin` is set: do not call `input()` in main. Use stdin flow and print only transcript to stdout when `--quiet`.
 - Print prompts to stderr when not quiet to avoid contaminating stdout.
 
@@ -72,7 +72,7 @@ Expected: PASS.
 **Step 5: Commit**
 
 ```bash
-git add SpeechToChat/speech_ptt/cli.py SpeechToChat/speech_ptt/main.py SpeechToChat/speech_ptt/ptt_stdin.py SpeechToChat/speech_ptt/tests/test_cli_defaults.py
+git add talk2agent/speech_ptt/cli.py talk2agent/speech_ptt/main.py talk2agent/speech_ptt/ptt_stdin.py talk2agent/speech_ptt/tests/test_cli_defaults.py
 git commit -m "feat: add stdin-driven ptt mode and quiet output"
 ```
 
@@ -81,9 +81,9 @@ git commit -m "feat: add stdin-driven ptt mode and quiet output"
 ### Task 2: Refactor Recorder To Support External Stop
 
 **Files:**
-- Modify: `SpeechToChat/speech_ptt/audio.py`
-- Create: `SpeechToChat/speech_ptt/recording.py`
-- Test: `SpeechToChat/speech_ptt/tests/test_recording_stop.py`
+- Modify: `talk2agent/speech_ptt/audio.py`
+- Create: `talk2agent/speech_ptt/recording.py`
+- Test: `talk2agent/speech_ptt/tests/test_recording_stop.py`
 
 **Step 1: Write failing test**
 
@@ -107,11 +107,11 @@ Expected: FAIL because module missing.
 
 **Step 3: Write minimal implementation**
 
-Create `SpeechToChat/speech_ptt/recording.py` with:
+Create `talk2agent/speech_ptt/recording.py` with:
 - `InMemoryAudioBuffer` (unit-testable)
 - `SoundDeviceRecorderSession` that starts an `sd.InputStream`, buffers chunks, and stops when `.stop()` called.
 
-Update `SpeechToChat/speech_ptt/audio.py`:
+Update `talk2agent/speech_ptt/audio.py`:
 - Keep `list_input_devices`, wav helpers.
 - Replace `record_until_enter()` with a session-based recorder suitable for AHK controlled stdin mode.
 
@@ -124,7 +124,7 @@ Expected: PASS.
 **Step 5: Commit**
 
 ```bash
-git add SpeechToChat/speech_ptt/audio.py SpeechToChat/speech_ptt/recording.py SpeechToChat/speech_ptt/tests/test_recording_stop.py
+git add talk2agent/speech_ptt/audio.py talk2agent/speech_ptt/recording.py talk2agent/speech_ptt/tests/test_recording_stop.py
 git commit -m "refactor: add session-based recorder for external stop"
 ```
 
@@ -133,8 +133,8 @@ git commit -m "refactor: add session-based recorder for external stop"
 ### Task 3: Implement `--ptt-stdin` End-to-End
 
 **Files:**
-- Modify: `SpeechToChat/speech_ptt/ptt_stdin.py`
-- Modify: `SpeechToChat/speech_ptt/main.py`
+- Modify: `talk2agent/speech_ptt/ptt_stdin.py`
+- Modify: `talk2agent/speech_ptt/main.py`
 
 **Step 1: Write failing test**
 
@@ -173,7 +173,7 @@ Expected: PASS.
 **Step 5: Commit**
 
 ```bash
-git add SpeechToChat/speech_ptt/ptt_stdin.py SpeechToChat/speech_ptt/main.py
+git add talk2agent/speech_ptt/ptt_stdin.py talk2agent/speech_ptt/main.py
 git commit -m "feat: implement stdin-driven start/stop transcription flow"
 ```
 
@@ -182,8 +182,8 @@ git commit -m "feat: implement stdin-driven start/stop transcription flow"
 ### Task 4: AutoHotkey v2 Toggle Script (Capture CMD HWND, Paste, Send)
 
 **Files:**
-- Create: `SpeechToChat/speech_to_chat.ahk`
-- Modify: `SpeechToChat/README.md`
+- Create: `talk2agent/speech_to_chat.ahk`
+- Modify: `talk2agent/README.md`
 
 **Step 1: Create AHK script**
 
@@ -196,7 +196,7 @@ Prefer using `Run` with pipes via `ComObject("WScript.Shell").Exec()` (gives acc
 
 **Step 2: Document usage**
 
-Update `SpeechToChat/README.md`:
+Update `talk2agent/README.md`:
 - install AutoHotkey v2
 - run `speech_to_chat.ahk`
 - click into the terminal window where you want the text pasted
@@ -212,6 +212,6 @@ Update `SpeechToChat/README.md`:
 **Step 4: Commit**
 
 ```bash
-git add SpeechToChat/speech_to_chat.ahk SpeechToChat/README.md
+git add talk2agent/speech_to_chat.ahk talk2agent/README.md
 git commit -m "feat: ahk hotkey to transcribe and paste into terminal"
 ```

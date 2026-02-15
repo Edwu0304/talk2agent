@@ -232,7 +232,7 @@ class PttDaemon:
             # Unique name per IPC dir (stable, ASCII-only).
             tag = str(self.ipc.dir.resolve()).lower().encode("utf-8", errors="ignore")
             digest = hashlib.sha1(tag).hexdigest()  # noqa: S324 (not for security)
-            name = f"Local\\SpeechToChatDaemon_{digest}"
+            name = f"Local\\talk2agentDaemon_{digest}"
 
             h = CreateMutexW(None, False, name)
             if not h:

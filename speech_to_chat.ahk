@@ -214,7 +214,7 @@ BuildGui() {
 
     ; NOTE: variable names are case-insensitive in AHK v2, so don't name a variable "gui"
     ; or it will shadow the built-in Gui() constructor.
-    wnd := Gui("+MinimizeBox", "SpeechToChat")
+    wnd := Gui("+MinimizeBox", "talk2agent")
     wnd.MarginX := 10
     wnd.MarginY := 10
 

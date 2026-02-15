@@ -1,4 +1,4 @@
-# SpeechToChat
+# talk2agent
 
 [English](README.md) | 繁體中文
 
@@ -19,7 +19,7 @@ Windows 上的離線按鍵錄音語音轉文字（Whisper via `faster-whisper`/C
 
 ```powershell
 # 在 repo 根目錄
-cd path\to\SpeechToChat
+cd path\to\talk2agent
 
 # 建立 venv
 python -m venv .venv
@@ -35,7 +35,7 @@ python -m venv .venv
 ## 手動模式（不用熱鍵）
 
 ```powershell
-cd path\to\SpeechToChat
+cd path\to\talk2agent
 
 # 列出麥克風
 .\run.ps1 --list-devices
@@ -120,4 +120,4 @@ python -m venv .venv
 
 ## 授權
 
-GPL-3.0-only，詳見 `LICENSE`。
+MIT。詳見 `LICENSE`。
