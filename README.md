@@ -1,5 +1,7 @@
 # SpeechToChat
 
+English | [繁體中文](README.zh-TW.md)
+
 Offline push-to-talk speech-to-text (Whisper via `faster-whisper`/CTranslate2) on Windows.
 
 This repo supports:
