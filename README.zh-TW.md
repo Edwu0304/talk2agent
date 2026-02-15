@@ -52,7 +52,7 @@ cd path\to\talk2agent
 
 ### 設定
 
-打開 `speech_to_chat.ahk`，調整：
+打開 `talk2agent.ahk`，調整：
 - `MicNamePattern`：符合你筆電內建麥克風名稱的字串（用 `.\run.ps1 --list-devices` 找）
 - `Device`：`cpu` 或 `cuda`
 - `Model`：`medium`（預設）
@@ -60,7 +60,7 @@ cd path\to\talk2agent
 ### 使用方式
 
 1. 安裝 AutoHotkey v2。
-2. 執行 `speech_to_chat.ahk`（雙擊）。
+2. 執行 `talk2agent.ahk`（雙擊）。
 3. 點一下你要貼上文字的終端機視窗（CMD 或 Windows Terminal）。
 4. 按 `F9` 啟動 daemon 並打開小視窗。
 5. 按 `F10` 開始錄音，再按一次 `F10` 結束並貼上/送出。
@@ -75,7 +75,7 @@ cd path\to\talk2agent
 ## 排錯（Troubleshooting）
 
 Daemon IPC 目錄：
-- `%TEMP%\speech_to_chat_daemon`
+- `%TEMP%\talk2agent_daemon`
 
 常用檔案：
 - `state.json`：daemon 狀態 + 已解析到的麥克風
@@ -84,7 +84,7 @@ Daemon IPC 目錄：
 - `last.wav`：最近一次錄音（先聽這個確認麥克風是否真的有錄到聲音）
 
 AHK log：
-- `speech_to_chat.log`（git 會忽略）
+- `talk2agent.log`（git 會忽略）
 
 編碼注意：
 - `result.txt` 是 UTF-8，有些終端機可能會顯示亂碼；必要時用 Python 讀檔確認內容。

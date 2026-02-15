@@ -182,7 +182,7 @@ git commit -m "feat: implement stdin-driven start/stop transcription flow"
 ### Task 4: AutoHotkey v2 Toggle Script (Capture CMD HWND, Paste, Send)
 
 **Files:**
-- Create: `talk2agent/speech_to_chat.ahk`
+- Create: `talk2agent/talk2agent.ahk`
 - Modify: `talk2agent/README.md`
 
 **Step 1: Create AHK script**
@@ -198,7 +198,7 @@ Prefer using `Run` with pipes via `ComObject("WScript.Shell").Exec()` (gives acc
 
 Update `talk2agent/README.md`:
 - install AutoHotkey v2
-- run `speech_to_chat.ahk`
+- run `talk2agent.ahk`
 - click into the terminal window where you want the text pasted
 - press hotkey twice (start/stop)
 
@@ -212,6 +212,6 @@ Update `talk2agent/README.md`:
 **Step 4: Commit**
 
 ```bash
-git add talk2agent/speech_to_chat.ahk talk2agent/README.md
+git add talk2agent/talk2agent.ahk talk2agent/README.md
 git commit -m "feat: ahk hotkey to transcribe and paste into terminal"
 ```

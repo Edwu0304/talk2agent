@@ -7,13 +7,13 @@ This file contains implementation notes and debugging tips for contributors.
 - Python package: `speech_ptt/`
   - `-m speech_ptt`: manual dictation and CLI utilities
   - `-m speech_ptt --daemon`: background daemon mode used by AutoHotkey
-- AutoHotkey v2 script: `speech_to_chat.ahk`
+- AutoHotkey v2 script: `talk2agent.ahk`
   - Provides global hotkeys and a tiny UI
   - Writes commands to a temp IPC directory and pastes results back into the active terminal
 
 ## IPC Directory
 
-Default: `%TEMP%\\speech_to_chat_daemon`
+Default: `%TEMP%\\talk2agent_daemon`
 
 Files:
 - `cmd.json`: last command written by AHK (`start`/`stop`/`quit`)

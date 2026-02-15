@@ -41,7 +41,7 @@ DaemonStartTimeoutMs := 15000
 AutoStartDaemonOnPTT := false  ; user preference: keep F9=daemon, F10=recording
 
 ; -------- IPC --------
-IpcDir := A_Temp "\speech_to_chat_daemon"
+IpcDir := A_Temp "\talk2agent_daemon"
 CmdFile := IpcDir "\cmd.json"
 StateFile := IpcDir "\state.json"
 ResultFile := IpcDir "\result.txt"
@@ -83,7 +83,7 @@ Log(msg) {
         return
     }
     try {
-        FileAppend FormatTime(A_Now, "yyyy-MM-dd HH:mm:ss") " " msg "`n", A_ScriptDir "\speech_to_chat.log", "UTF-8"
+        FileAppend FormatTime(A_Now, "yyyy-MM-dd HH:mm:ss") " " msg "`n", A_ScriptDir "\talk2agent.log", "UTF-8"
     } catch {
         ; ignore
     }

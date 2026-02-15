@@ -24,7 +24,7 @@ def _now_iso() -> str:
 
 def default_ipc_dir() -> Path:
     tmp = os.environ.get("TEMP") or os.environ.get("TMP") or "."
-    return Path(tmp) / "speech_to_chat_daemon"
+    return Path(tmp) / "talk2agent_daemon"
 
 
 def _atomic_write_text(path: Path, text: str) -> None:

@@ -120,7 +120,7 @@ Expected: PASS.
 
 **Step 1: Validate recording starts immediately**
 
-1. Start `speech_to_chat.ahk`
+1. Start `talk2agent.ahk`
 2. Focus the terminal
 3. Press `F9` to start recording and speak immediately
 4. Press `F9` again to stop and wait for transcript to paste/send
