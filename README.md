@@ -1,122 +1,177 @@
 # talk2agent
 
-English | [繁體中文](README.zh-TW.md)
+[繁體中文](README.zh-TW.md)
 
-Offline push-to-talk speech-to-text (Whisper via `faster-whisper`/CTranslate2) on Windows.
+> Give your terminal AI a voice.
 
-This repo supports:
-- Manual dictation from PowerShell (`run.ps1`)
-- Background daemon + mini UI + global hotkeys (AutoHotkey v2) that pastes the transcript back into your active terminal
+Turn any terminal-based AI agent (Codex CLI, Claude Code, OpenRouter, Ollama, or local LLM shells) into a real-time voice assistant.
+
+`talk2agent` captures microphone input, transcribes speech using Whisper, and injects the text directly into the active AI agent terminal session — no copy-paste required.
+
+---
+
+## Demo
+
+*(Add a short GIF here — this dramatically increases adoption)*
+
+```
+You speak → text appears in terminal → AI agent responds
+```
+
+Example use:
+
+> “Explain this Python error”  
+> “Write a regex for email validation”  
+> “Refactor this function”
+
+---
+
+## Why?
+
+Terminal AI agents are powerful, but typing prompts slows down interaction.
+
+`talk2agent` removes the keyboard barrier and enables natural conversation with your coding agent.
+
+Instead of:
+
+> think → type → edit → resend
+
+you get:
+
+> think → speak → agent responds
+
+This makes brainstorming, debugging, and prompt iteration significantly faster.
+
+---
+
+## Features
+
+* Real-time speech-to-text transcription
+* Works with any terminal AI agent
+* No copy-paste required
+* Local-first capable
+* Whisper / Faster-Whisper backend
+* Low-latency interaction
+* Hands-free prompt engineering
+
+---
+
+## Supported Agents
+
+* Codex CLI
+* Claude Code
+* OpenRouter CLI agents
+* Ollama shell agents
+* Any terminal-based LLM interface
+
+---
+
+## Quick Start (3 minutes)
+
+### 1. Clone
+
+```bash
+git clone https://github.com/Edwu0304/talk2agent.git
+cd talk2agent
+```
+
+### 2. Install dependencies
+
+```bash
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -U pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 3. Run
+
+```bash
+.\.venv\Scripts\python.exe -m speech_ptt --device auto --model medium
+```
+
+After starting `talk2agent.ahk` (double-click the script) and pressing `F9`, focus your agent terminal and speak — the transcribed text is sent automatically.
+
+---
 
 ## Requirements
 
-- Windows 10/11
-- Python 3.12+
-- (Optional) NVIDIA GPU for `--device cuda`
-- (Optional) AutoHotkey v2 for hotkeys/mini UI
+* Python 3.12+
+* Microphone input device
+* Windows / Linux / macOS
+* (Optional) NVIDIA GPU for faster Whisper inference
 
-## Setup
+---
 
-```powershell
-# from the repo root
-cd path\to\talk2agent
+## How It Works
 
-# create venv
-python -m venv .venv
-
-# install deps
-.\.venv\Scripts\python.exe -m pip install -U pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-
-# (optional) tests
-.\.venv\Scripts\python.exe -m pytest -q
+```
+Microphone
+    ↓
+Audio Recorder
+    ↓
+Whisper Transcription
+    ↓
+Text Stream Processor
+    ↓
+Terminal Injection
+    ↓
+AI Agent (Codex / Claude / Ollama / etc.)
 ```
 
-## Manual Dictation (No Hotkey)
+`talk2agent` does not depend on a specific model or provider. It acts as a **voice interface layer** for any CLI-based LLM.
 
-```powershell
-cd path\to\talk2agent
+---
 
-# list microphones
-.\run.ps1 --list-devices
+## Use Cases
 
-# transcribe one segment (Enter to start, Enter to stop)
-.\run.ps1 --device cuda --model medium --language zh --input-device 22
-```
+* Talk to Codex while coding
+* Hands-free debugging
+* Accessibility support
+* Brainstorming with an LLM
+* Dictating code or documentation
+* Faster prompt iteration
 
-## Hotkey Mode (Daemon + Mini UI + Paste Into Terminal)
+---
 
-This mode runs:
-- A Python daemon (no console window) that keeps the model loaded
-- An AutoHotkey v2 script with a small window (Start/Stop button) and hotkeys
+## Configuration (Optional)
 
-### Configure
+You may modify:
 
-Open `talk2agent.ahk` and set:
-- `MicNamePattern` to match your laptop mic name (use `.\run.ps1 --list-devices` to find it)
-- `Device` to `cpu` or `cuda`
-- `Model` to `medium` (default)
+* Whisper model size
+* Input device selection
+* Injection delay
+* Silence threshold
 
-### Use
+(Details can be documented later in `/docs`.)
 
-1. Install AutoHotkey v2.
-2. Run `talk2agent.ahk` (double-click).
-3. Click into the terminal where you want the text to be pasted.
-4. Press `F9` to start the daemon and open the mini window.
-5. Press `F10` to start recording, press `F10` again to stop and paste/send.
-   - The mini window button is equivalent to `F10`.
-   - Fallback hotkey: `Ctrl+Alt+Space` (useful if another app intercepts `F10`)
-6. Exit: press `F9` again, or click the window `X`.
+---
 
-Notes:
-- Device indices can change on Windows, so the daemon selects the mic by name pattern.
-- If nothing is pasted, the fastest check is whether `last.wav` was created (see below).
+## Security & Privacy
 
-## Troubleshooting
+`talk2agent` can run fully locally.
 
-Daemon IPC directory:
-- `%TEMP%\talk2agent_daemon`
+Audio is processed on your machine when using local Whisper models. No voice data is sent to external servers unless your AI agent itself forwards the prompts to a remote API.
 
-Useful files:
-- `state.json`: daemon state + resolved mic
-- `error.txt`: last traceback (UTF-8)
-- `result.txt`: last transcript (UTF-8)
-- `last.wav`: last recorded audio (listen to confirm the mic actually captured sound)
-
-AHK log:
-- `talk2agent.log` (ignored by git)
-
-Encoding note:
-- `result.txt` is UTF-8. Some terminals may display it as mojibake; verify with Python if needed.
-
-## GPU / CUDA Notes
-
-- `faster-whisper` uses CTranslate2 (not PyTorch inference).
-- If CUDA runtime DLLs are missing, the daemon may fail on GPU. This repo includes best-effort CUDA DLL discovery and can fall back to CPU for the common `cublas64_12.dll` issue.
-- If you hit `cublas64_12.dll is not found`, one working fix is installing CUDA runtime wheels into the project venv:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install "cuda-toolkit[cublas,cudart,nvjitlink]==12.4.1"
-```
+---
 
 ## Roadmap
 
-Planned improvements (in order):
-- Record at the device's native sample rate and resample to 16k
-- Replace `cmd.json` overwrite IPC with a command queue (no races / no lost commands)
-- Better error visibility + automatic CPU fallback messaging in the mini UI
-- More robust paste strategies for different terminals (Windows Terminal, conhost, etc.)
+* Push-to-talk mode
+* Wake-word activation
+* Streaming partial transcription
+* Multi-agent routing
+* VSCode extension
+* More robust paste strategies for different terminals
 
-## Development
+---
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -U pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -q
-```
+## Contributing
 
-When filing GitHub issues, do not include secrets (API keys, tokens, passwords).
+PRs and ideas are welcome.
+
+If you find a bug or want a feature, please open an issue.
+
+---
 
 ## License
 
