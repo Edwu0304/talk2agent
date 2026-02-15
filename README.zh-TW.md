@@ -96,7 +96,7 @@ python -m venv .venv
 * Python 3.12+
 * 麥克風裝置
 * Windows / Linux / macOS
-*（選用）NVIDIA GPU 加速 Whisper
+*（選用）NVIDIA GPU 加速 Whisper 推論
 
 ---
 
