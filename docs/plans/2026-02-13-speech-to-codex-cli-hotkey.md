@@ -32,7 +32,7 @@ def test_cli_supports_ptt_stdin_and_quiet():
 
 **Step 2: Run test to verify it fails**
 
-Run: `D:\repo\Others\.venv\Scripts\python -m pytest -q`
+Run: `.\.venv\Scripts\python.exe -m pytest -q`
 
 Expected: FAIL because args/flags missing.
 
@@ -65,7 +65,7 @@ Then wire `SpeechToChat/speech_ptt/main.py`:
 
 **Step 4: Run test to verify it passes**
 
-Run: `D:\repo\Others\.venv\Scripts\python -m pytest -q`
+Run: `.\.venv\Scripts\python.exe -m pytest -q`
 
 Expected: PASS.
 
@@ -101,7 +101,7 @@ def test_recorder_session_collects_audio_and_stops():
 
 **Step 2: Run test to verify it fails**
 
-Run: `D:\repo\Others\.venv\Scripts\python -m pytest -q`
+Run: `.\.venv\Scripts\python.exe -m pytest -q`
 
 Expected: FAIL because module missing.
 
@@ -117,7 +117,7 @@ Update `SpeechToChat/speech_ptt/audio.py`:
 
 **Step 4: Run test to verify it passes**
 
-Run: `D:\repo\Others\.venv\Scripts\python -m pytest -q`
+Run: `.\.venv\Scripts\python.exe -m pytest -q`
 
 Expected: PASS.
 
@@ -150,7 +150,7 @@ def test_ptt_stdin_runs_start_then_stop_and_returns_text(monkeypatch):
 
 **Step 2: Run test to verify it fails**
 
-Run: `D:\repo\Others\.venv\Scripts\python -m pytest -q`
+Run: `.\.venv\Scripts\python.exe -m pytest -q`
 
 Expected: FAIL.
 
@@ -166,7 +166,7 @@ Implement:
 
 **Step 4: Run test to verify it passes**
 
-Run: `D:\repo\Others\.venv\Scripts\python -m pytest -q`
+Run: `.\.venv\Scripts\python.exe -m pytest -q`
 
 Expected: PASS.
 
@@ -215,4 +215,3 @@ Update `SpeechToChat/README.md`:
 git add SpeechToChat/speech_to_codex.ahk SpeechToChat/README.md
 git commit -m "feat: ahk hotkey to transcribe and send into codex cmd"
 ```
-

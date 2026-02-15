@@ -21,7 +21,8 @@ Keeping a project-local virtualenv avoids dependency conflicts across projects a
 ## Setup
 
 ```powershell
-cd D:\repo\Others\SpeechToChat
+# from the repo root
+cd path\to\SpeechToChat
 
 # create venv
 python -m venv .venv
@@ -40,7 +41,7 @@ For fully pinned versions, see `requirements-freeze.txt`.
 ## Manual Dictation (No Hotkey)
 
 ```powershell
-cd D:\repo\Others\SpeechToChat
+cd path\to\SpeechToChat
 
 # list microphones
 .\run.ps1 --list-devices
@@ -98,6 +99,11 @@ Encoding note:
 
 - `faster-whisper` uses CTranslate2 (not PyTorch inference).
 - If CUDA runtime DLLs are missing, the daemon may fail on GPU. This repo includes best-effort CUDA DLL discovery and can fall back to CPU for the common `cublas64_12.dll` issue.
+- If you hit `cublas64_12.dll is not found`, one working fix is installing CUDA runtime wheels into the project venv:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install "cuda-toolkit[cublas,cudart,nvjitlink]==12.4.1"
+```
 
 ## Roadmap
 
